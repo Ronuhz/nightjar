@@ -2,23 +2,44 @@ package nightjar.model;
 
 public class Plane {
     private static final double TURN_RATE = 10;
+    private static final double CLIMB_RATE = 100;
+    private static final double ACCELERATION = 0.01;
 
     private String callsign;
+
     private double x;
     private double y;
+
     private double heading;
     private double targetHeading;
-    private int altitude;
-    private double speed;
 
-    public Plane(String callsign, double x, double y, double heading, int altitude, double speed) {
+    private double altitude;
+    private double targetAltitude;
+
+    private double speed;
+    private double targetSpeed;
+
+    public Plane(String callsign, double x, double y, double heading, double altitude, double speed) {
         this.callsign = callsign;
         this.x = x;
         this.y = y;
         this.heading = heading;
         this.targetHeading = heading;
         this.altitude = altitude;
+        this.targetAltitude = altitude;
         this.speed = speed;
+        this.targetSpeed = speed;
+    }
+
+    // egy lepes egy cel ertek fele
+    private double approach(double current, double target, double step) {
+        if (Math.abs(target - current) <= step) {
+            return target;
+        } else if (target > current) {
+            return current + step;
+        } else {
+            return current - step;
+        }
     }
 
     private void turn(double seconds) {
@@ -47,9 +68,20 @@ public class Plane {
     public void move(double seconds) {
         turn(seconds);
 
+        altitude = approach(altitude, targetAltitude, CLIMB_RATE * seconds);
+        speed = approach(speed, targetSpeed, ACCELERATION * seconds);
+
         double distance = speed * seconds;
         x += distance * Math.sin(Math.toRadians(heading));
         y += distance * Math.cos(Math.toRadians(heading));
+    }
+
+    public void setTargetSpeed(double targetSpeed) {
+        this.targetSpeed = targetSpeed;
+    }
+
+    public void setTargetAltitude(double targetAltitude) {
+        this.targetAltitude = targetAltitude;
     }
 
     public void setTargetHeading(double targetHeading) {
@@ -72,7 +104,7 @@ public class Plane {
         return heading;
     }
 
-    public int getAltitude() {
+    public double getAltitude() {
         return altitude;
     }
 

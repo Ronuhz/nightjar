@@ -42,12 +42,12 @@ public class RadarPanel extends JPanel {
             gameEngine.setSelectedPlane(clickedPlane);
         } else if (selectedPlane != null) {
             // ures helyere lett kattinva ahova a gep kell repuljon
-            selectedPlane.setTargetHeading(getHeadingto(selectedPlane, mouseX, mouseY));
+            selectedPlane.setTargetHeading(getHeadingTo(selectedPlane, mouseX, mouseY));
         }
     }
 
     // merre van a kattintas a geptol
-    private double getHeadingto(Plane plane, int mouseX, int mouseY) {
+    private double getHeadingTo(Plane plane, int mouseX, int mouseY) {
         double dx = mouseX - toScreenX(plane.getX());
         double dy = toScreenY(plane.getY()) - mouseY;
         double degrees = Math.toDegrees(Math.atan2(dx, dy));
@@ -113,5 +113,6 @@ public class RadarPanel extends JPanel {
         g2.dispose();
 
         g.drawString(plane.getCallsign(), px + 17, py);
+        g.drawString(Math.round(plane.getAltitude()) + " ft", px + 17, py + 14);
     }
 }
