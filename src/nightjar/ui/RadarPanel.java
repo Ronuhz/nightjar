@@ -45,7 +45,6 @@ public class RadarPanel extends JPanel {
             sidePanel.showPlane(clickedPlane);
         } else if (selectedPlane != null) {
             // ures helyere lett kattinva ahova a gep kell repuljon
-            selectedPlane.setTargetHeading(getHeadingTo(selectedPlane, mouseX, mouseY));
             sidePanel.setHeading(getHeadingTo(selectedPlane, mouseX, mouseY));
         }
     }
