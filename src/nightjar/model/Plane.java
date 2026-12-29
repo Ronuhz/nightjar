@@ -3,7 +3,8 @@ package nightjar.model;
 public class Plane {
     private static final double TURN_RATE = 10;
     private static final double CLIMB_RATE = 100;
-    private static final double ACCELERATION = 0.01;
+    private static final double ACCELERATION = 10;
+    private static final double KNOT_TO_KM_PER_SECOND = 0.0012;
 
     private String callsign;
 
@@ -71,7 +72,7 @@ public class Plane {
         altitude = approach(altitude, targetAltitude, CLIMB_RATE * seconds);
         speed = approach(speed, targetSpeed, ACCELERATION * seconds);
 
-        double distance = speed * seconds;
+        double distance = speed * KNOT_TO_KM_PER_SECOND * seconds;
         x += distance * Math.sin(Math.toRadians(heading));
         y += distance * Math.cos(Math.toRadians(heading));
     }
@@ -86,6 +87,10 @@ public class Plane {
 
     public void setTargetHeading(double targetHeading) {
         this.targetHeading = targetHeading;
+    }
+
+    public double getTargetSpeed() {
+        return targetSpeed;
     }
 
     public double getTargetHeading() {

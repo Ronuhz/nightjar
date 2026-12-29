@@ -117,5 +117,6 @@ public class RadarPanel extends JPanel {
 
         g.drawString(plane.getCallsign(), px + 17, py);
         g.drawString(Math.round(plane.getAltitude()) + " ft", px + 17, py + 14);
+        g.drawString(Math.round(plane.getSpeed()) + " kt", px + 17, py + 28);
     }
 }

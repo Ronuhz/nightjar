@@ -12,6 +12,8 @@ public class SidePanel extends JPanel {
             new SpinnerNumberModel(0, 0, 359, 5));
     private final JSpinner altitudeSpinner = new JSpinner(
             new SpinnerNumberModel(3000, 1000, 6000, 500));
+    private final JSpinner speedSpinner = new JSpinner(
+            new SpinnerNumberModel(250, 150, 300, 10));
 
     public SidePanel(GameEngine gameEngine) {
         setPreferredSize(new Dimension(200, 0));
@@ -19,7 +21,7 @@ public class SidePanel extends JPanel {
 
         JButton sendButton = new JButton("Send");
         sendButton.addActionListener(e -> gameEngine.sendOrder(
-                (int) headingSpinner.getValue(), (int) altitudeSpinner.getValue()));
+                (int) headingSpinner.getValue(), (int) altitudeSpinner.getValue(), (int) speedSpinner.getValue()));
 
         JPanel form = new JPanel(new GridLayout(0, 1, 0, 8));
         form.add(callsignLabel);
@@ -27,6 +29,8 @@ public class SidePanel extends JPanel {
         form.add(headingSpinner);
         form.add(new JLabel("Altitude (ft)"));
         form.add(altitudeSpinner);
+        form.add(new JLabel("Speed (kt)"));
+        form.add(speedSpinner);
         form.add(sendButton);
         add(form);
     }
@@ -35,6 +39,7 @@ public class SidePanel extends JPanel {
         callsignLabel.setText(plane.getCallsign());
         setHeading(plane.getTargetHeading());
         altitudeSpinner.setValue((int) Math.round(plane.getTargetAltitude()));
+        speedSpinner.setValue((int) Math.round(plane.getTargetSpeed()));
     }
 
     public void setHeading(double heading) {

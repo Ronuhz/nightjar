@@ -12,9 +12,9 @@ public class GameEngine {
     public GameEngine() {
         planes = new ArrayList<>();
 
-        planes.add(new Plane("WZZ412", -20, 10, 90, 3000, 0.3));
-        planes.add(new Plane("ROT318", 15, 25, 200, 2000, 0.3));
-        planes.add(new Plane("DLH527", 10, -20, 320, 4000, 0.3));
+        planes.add(new Plane("WZZ412", -20, 10, 90, 3000, 250));
+        planes.add(new Plane("ROT318", 15, 25, 200, 2000, 250));
+        planes.add(new Plane("DLH527", 10, -20, 320, 4000, 250));
     }
 
     public void update(double seconds) {
@@ -23,10 +23,11 @@ public class GameEngine {
         }
     }
 
-    public void sendOrder(double heading, double altitude) {
+    public void sendOrder(double heading, double altitude, double speed) {
         if (selectedPlane != null) {
             selectedPlane.setTargetHeading(heading);
             selectedPlane.setTargetAltitude(altitude);
+            selectedPlane.setTargetSpeed(speed);
         }
     }
 
