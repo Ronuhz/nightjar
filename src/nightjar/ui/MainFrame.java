@@ -3,6 +3,7 @@ package nightjar.ui;
 import nightjar.engine.GameEngine;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class MainFrame extends JFrame {
     public MainFrame() {
@@ -15,6 +16,7 @@ public class MainFrame extends JFrame {
         setResizable(false);
 
         GameEngine gameEngine = new GameEngine();
-        add(new RadarPanel(gameEngine));
+        add(new RadarPanel(gameEngine), BorderLayout.CENTER);
+        add(new SidePanel(gameEngine), BorderLayout.EAST);
     }
 }

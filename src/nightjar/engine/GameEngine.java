@@ -15,14 +15,18 @@ public class GameEngine {
         planes.add(new Plane("WZZ412", -20, 10, 90, 3000, 0.3));
         planes.add(new Plane("ROT318", 15, 25, 200, 2000, 0.3));
         planes.add(new Plane("DLH527", 10, -20, 320, 4000, 0.3));
-
-        planes.get(0).setTargetAltitude(2000);
-        planes.get(0).setTargetSpeed(0.15);
     }
 
     public void update(double seconds) {
         for (Plane plane : planes) {
             plane.move(seconds);
+        }
+    }
+
+    public void sendOrder(double heading, double altitude) {
+        if (selectedPlane != null) {
+            selectedPlane.setTargetHeading(heading);
+            selectedPlane.setTargetAltitude(altitude);
         }
     }
 
