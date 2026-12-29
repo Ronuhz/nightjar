@@ -24,10 +24,11 @@ public class GameEngine {
     }
 
     public void sendOrder(double heading, double altitude, double speed) {
-        if (selectedPlane != null) {
+        if (selectedPlane != null && !selectedPlane.isLocked()) {
             selectedPlane.setTargetHeading(heading);
             selectedPlane.setTargetAltitude(altitude);
             selectedPlane.setTargetSpeed(speed);
+            selectedPlane.startCooldown();
         }
     }
 

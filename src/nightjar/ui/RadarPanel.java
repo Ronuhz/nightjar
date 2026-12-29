@@ -115,8 +115,15 @@ public class RadarPanel extends JPanel {
         g2.fillPolygon(xs, ys, 3);
         g2.dispose();
 
+        // gep infok
         g.drawString(plane.getCallsign(), px + 17, py);
         g.drawString(Math.round(plane.getAltitude()) + " ft", px + 17, py + 14);
         g.drawString(Math.round(plane.getSpeed()) + " kt", px + 17, py + 28);
+
+        // cooldown
+        if(plane.isLocked()) {
+            int angle = (int) Math.round(360 * plane.getCooldownRatio());
+            g.drawArc(px - 14, py - 14, 28, 28, 90, angle);
+        }
     }
 }

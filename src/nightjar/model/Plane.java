@@ -5,6 +5,7 @@ public class Plane {
     private static final double CLIMB_RATE = 100;
     private static final double ACCELERATION = 10;
     private static final double KNOT_TO_KM_PER_SECOND = 0.0012;
+    private static final double COOLDOWN_SECONDS = 3.0;
 
     private String callsign;
 
@@ -19,6 +20,9 @@ public class Plane {
 
     private double speed;
     private double targetSpeed;
+
+    // mennyi cooldown maradt meg
+    private double cooldown;
 
     public Plane(String callsign, double x, double y, double heading, double altitude, double speed) {
         this.callsign = callsign;
@@ -69,12 +73,26 @@ public class Plane {
     public void move(double seconds) {
         turn(seconds);
 
+        cooldown = Math.max(0, cooldown - seconds);
+
         altitude = approach(altitude, targetAltitude, CLIMB_RATE * seconds);
         speed = approach(speed, targetSpeed, ACCELERATION * seconds);
 
         double distance = speed * KNOT_TO_KM_PER_SECOND * seconds;
         x += distance * Math.sin(Math.toRadians(heading));
         y += distance * Math.cos(Math.toRadians(heading));
+    }
+
+    public void startCooldown() {
+        cooldown = COOLDOWN_SECONDS;
+    }
+
+    public boolean isLocked() {
+        return cooldown > 0;
+    }
+
+    public double getCooldownRatio() {
+        return cooldown / COOLDOWN_SECONDS;
     }
 
     public void setTargetSpeed(double targetSpeed) {
