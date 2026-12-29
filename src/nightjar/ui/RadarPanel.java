@@ -13,9 +13,11 @@ public class RadarPanel extends JPanel {
     private static final int TICK_MS = 40;
 
     private final GameEngine gameEngine;
+    private final SidePanel sidePanel;
 
-    public RadarPanel(GameEngine gameEngine) {
+    public RadarPanel(GameEngine gameEngine, SidePanel sidePanel) {
         this.gameEngine = gameEngine;
+        this.sidePanel = sidePanel;
 
         setBackground(Color.DARK_GRAY);
 
@@ -40,9 +42,11 @@ public class RadarPanel extends JPanel {
         if (clickedPlane != null) {
             // gepre lett kattintva
             gameEngine.setSelectedPlane(clickedPlane);
+            sidePanel.showPlane(clickedPlane);
         } else if (selectedPlane != null) {
             // ures helyere lett kattinva ahova a gep kell repuljon
             selectedPlane.setTargetHeading(getHeadingTo(selectedPlane, mouseX, mouseY));
+            sidePanel.setHeading(getHeadingTo(selectedPlane, mouseX, mouseY));
         }
     }
 

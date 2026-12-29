@@ -88,6 +88,14 @@ public class Plane {
         this.targetHeading = targetHeading;
     }
 
+    public double getTargetHeading() {
+        return targetHeading;
+    }
+
+    public double getTargetAltitude() {
+        return targetAltitude;
+    }
+
     public String getCallsign() {
         return callsign;
     }

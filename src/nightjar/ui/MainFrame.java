@@ -16,7 +16,8 @@ public class MainFrame extends JFrame {
         setResizable(false);
 
         GameEngine gameEngine = new GameEngine();
-        add(new RadarPanel(gameEngine), BorderLayout.CENTER);
-        add(new SidePanel(gameEngine), BorderLayout.EAST);
+        SidePanel sidePanel = new SidePanel(gameEngine);
+        add(new RadarPanel(gameEngine, sidePanel), BorderLayout.CENTER);
+        add(sidePanel, BorderLayout.EAST);
     }
 }

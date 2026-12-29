@@ -1,6 +1,7 @@
 package nightjar.ui;
 
 import nightjar.engine.GameEngine;
+import nightjar.model.Plane;
 
 import javax.swing.*;
 import java.awt.*;
@@ -28,5 +29,15 @@ public class SidePanel extends JPanel {
         form.add(altitudeSpinner);
         form.add(sendButton);
         add(form);
+    }
+
+    public void showPlane(Plane plane) {
+        callsignLabel.setText(plane.getCallsign());
+        setHeading(plane.getTargetHeading());
+        altitudeSpinner.setValue((int) Math.round(plane.getTargetAltitude()));
+    }
+
+    public void setHeading(double heading) {
+        headingSpinner.setValue((int) Math.round(heading) % 360);
     }
 }
