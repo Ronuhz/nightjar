@@ -28,21 +28,45 @@ public class RadarPanel extends JPanel {
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                selectPlaneAt(e.getX(), e.getY());
+                handleClick(e.getX(), e.getY());
             }
         });
     }
 
-    private void selectPlaneAt(double mouseX, double mouseY) {
-        gameEngine.setSelectedPlane(null);
+    private void handleClick(int mouseX, int mouseY) {
+        Plane clickedPlane = findPlaneAt(mouseX, mouseY);
+        Plane selectedPlane = gameEngine.getSelectedPlane();
+
+        if (clickedPlane != null) {
+            // gepre lett kattintva
+            gameEngine.setSelectedPlane(clickedPlane);
+        } else if (selectedPlane != null) {
+            // ures helyere lett kattinva ahova a gep kell repuljon
+            selectedPlane.setTargetHeading(getHeadingto(selectedPlane, mouseX, mouseY));
+        }
+    }
+
+    // merre van a kattintas a geptol
+    private double getHeadingto(Plane plane, int mouseX, int mouseY) {
+        double dx = mouseX - toScreenX(plane.getX());
+        double dy = toScreenY(plane.getY()) - mouseY;
+        double degrees = Math.toDegrees(Math.atan2(dx, dy));
+        return (degrees + 360) % 360;
+    }
+
+    // melyik gepre lett kattintva
+    private Plane findPlaneAt(double mouseX, double mouseY) {
         for (Plane plane : gameEngine.getPlanes()) {
             double dx = mouseX - toScreenX(plane.getX());
             double dy = mouseY - toScreenY(plane.getY());
 
+            // thresholdon belul?
             if (Math.hypot(dx, dy) < 20) {
-                gameEngine.setSelectedPlane(plane);
+                return plane;
             }
         }
+
+        return null;
     }
 
     private double getScale() {
@@ -68,7 +92,6 @@ public class RadarPanel extends JPanel {
 
     private void drawPlane(Graphics g, Plane plane) {
         // minden repcsi km -> pixel
-        double scale = getScale();
         int px = toScreenX(plane.getX());
         int py = toScreenY(plane.getY());
 
