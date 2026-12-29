@@ -6,13 +6,15 @@ public class Plane {
     private double y;
     private int heading;
     private int altitude;
+    private double speed;
 
-    public Plane(String callsign, double x, double y, int heading, int altitude) {
+    public Plane(String callsign, double x, double y, int heading, int altitude, double speed) {
         this.callsign = callsign;
         this.x = x;
         this.y = y;
         this.heading = heading;
         this.altitude = altitude;
+        this.speed = speed;
     }
 
     public String getCallsign() {
@@ -33,5 +35,15 @@ public class Plane {
 
     public int getAltitude() {
         return altitude;
+    }
+
+    public double getSpeed() {
+        return speed;
+    }
+
+    public void move(double seconds) {
+        double distance = speed * seconds;
+        x += distance * Math.sin(Math.toRadians(heading));
+        y += distance * Math.cos(Math.toRadians(heading));
     }
 }
