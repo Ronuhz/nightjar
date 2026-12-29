@@ -2,8 +2,10 @@ package nightjar;
 
 import nightjar.ui.MainFrame;
 
+import javax.swing.*;
+
 public class Main {
-    static void main(String[] args) {
-        new MainFrame().setVisible(true);
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
 }

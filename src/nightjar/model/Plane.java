@@ -2,12 +2,12 @@ package nightjar.model;
 
 public class Plane {
     private String callsign;
-    private int x;
-    private int y;
+    private double x;
+    private double y;
     private int heading;
     private int altitude;
 
-    public Plane(String callsign, int x, int y, int heading, int altitude) {
+    public Plane(String callsign, double x, double y, int heading, int altitude) {
         this.callsign = callsign;
         this.x = x;
         this.y = y;
@@ -19,11 +19,11 @@ public class Plane {
         return callsign;
     }
 
-    public int getX() {
+    public double getX() {
         return x;
     }
 
-    public int getY() {
+    public double getY() {
         return y;
     }
 

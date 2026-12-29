@@ -7,5 +7,7 @@ public class MainFrame extends JFrame {
         super("Project: Nightjar");
         setBounds(0, 0, 1200, 820);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        add(new RadarPanel());
     }
 }
