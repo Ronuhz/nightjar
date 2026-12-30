@@ -11,6 +11,7 @@ import java.awt.event.MouseEvent;
 public class RadarPanel extends JPanel {
     private static final double RADAR_RADIUS = 40; // km
     private static final int TICK_MS = 40;
+    private static final int HEADING_LINE_LENGTH = 80;
 
     private final GameEngine gameEngine;
     private final SidePanel sidePanel;
@@ -88,9 +89,30 @@ public class RadarPanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        drawHeadingLine(g);
+
         for (Plane plane : gameEngine.getPlanes()) {
             drawPlane(g, plane);
         }
+    }
+
+    private void drawHeadingLine(Graphics g) {
+        Plane plane = gameEngine.getSelectedPlane();
+        if (plane == null) {
+            return;
+        }
+
+        int startX = toScreenX(plane.getX());
+        int startY = toScreenY(plane.getY());
+        double angle = Math.toRadians(sidePanel.getHeading());
+        int endX = (int) (startX + Math.sin(angle) * HEADING_LINE_LENGTH);
+        int endY = (int) (startY - Math.cos(angle) * HEADING_LINE_LENGTH);
+
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setColor(Color.YELLOW);
+        g2.setStroke(new BasicStroke(1, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10, new float[] {6, 6}, 0));
+        g2.drawLine(startX, startY, endX, endY);
+        g2.dispose();
     }
 
     private void drawPlane(Graphics g, Plane plane) {
@@ -121,7 +143,7 @@ public class RadarPanel extends JPanel {
         g.drawString(Math.round(plane.getSpeed()) + " kt", px + 17, py + 28);
 
         // cooldown
-        if(plane.isLocked()) {
+        if (plane.isLocked()) {
             int angle = (int) Math.round(360 * plane.getCooldownRatio());
             g.drawArc(px - 14, py - 14, 28, 28, 90, angle);
         }

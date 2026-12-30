@@ -9,7 +9,7 @@ import java.awt.*;
 public class SidePanel extends JPanel {
     private final JLabel callsignLabel = new JLabel("Select a plane");
     private final JSpinner headingSpinner = new JSpinner(
-            new SpinnerNumberModel(0, 0, 359, 5));
+            new SpinnerNumberModel(0, -5, 364, 5));
     private final JSpinner altitudeSpinner = new JSpinner(
             new SpinnerNumberModel(3000, 1000, 6000, 500));
     private final JSpinner speedSpinner = new JSpinner(
@@ -18,6 +18,8 @@ public class SidePanel extends JPanel {
     public SidePanel(GameEngine gameEngine) {
         setPreferredSize(new Dimension(200, 0));
         setBorder(BorderFactory.createEmptyBorder(40, 10, 10, 10));
+
+        headingSpinner.addChangeListener(e -> setHeading(getHeading()));
 
         JButton sendButton = new JButton("Send");
         sendButton.addActionListener(e -> gameEngine.sendOrder(
@@ -43,6 +45,10 @@ public class SidePanel extends JPanel {
     }
 
     public void setHeading(double heading) {
-        headingSpinner.setValue((int) Math.round(heading) % 360);
+        headingSpinner.setValue(((int) Math.round(heading) + 360) % 360);
+    }
+
+    public int getHeading() {
+        return (int) headingSpinner.getValue();
     }
 }
