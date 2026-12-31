@@ -14,6 +14,8 @@ public class SidePanel extends JPanel {
             new SpinnerNumberModel(3000, 1000, 6000, 500));
     private final JSpinner speedSpinner = new JSpinner(
             new SpinnerNumberModel(250, 150, 300, 10));
+    private final JButton landButton = new JButton("Land");
+    private final JLabel landingLabel = new JLabel(" ");
 
     public SidePanel(GameEngine gameEngine) {
         setPreferredSize(new Dimension(200, 0));
@@ -34,7 +36,18 @@ public class SidePanel extends JPanel {
         form.add(new JLabel("Speed (kt)"));
         form.add(speedSpinner);
         form.add(sendButton);
+        form.add(landButton);
+        form.add(landingLabel);
         add(form);
+    }
+
+    public void showLandingProblem(String problem) {
+        landButton.setEnabled(problem.isEmpty());
+        if (problem.isEmpty()) {
+            landingLabel.setText("Ready");
+        } else {
+            landingLabel.setText(problem);
+        }
     }
 
     public void showPlane(Plane plane) {
@@ -44,11 +57,11 @@ public class SidePanel extends JPanel {
         speedSpinner.setValue((int) Math.round(plane.getTargetSpeed()));
     }
 
-    public void setHeading(double heading) {
-        headingSpinner.setValue(((int) Math.round(heading) + 360) % 360);
-    }
-
     public int getHeading() {
         return (int) headingSpinner.getValue();
+    }
+
+    public void setHeading(double heading) {
+        headingSpinner.setValue(((int) Math.round(heading) + 360) % 360);
     }
 }

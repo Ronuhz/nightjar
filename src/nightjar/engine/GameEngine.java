@@ -26,6 +26,14 @@ public class GameEngine {
         }
     }
 
+    public String getLandingProblem() {
+        if (selectedPlane == null) {
+            return "No plane";
+        }
+
+        return runway.getLandingProblem(selectedPlane);
+    }
+
     public void sendOrder(double heading, double altitude, double speed) {
         if (selectedPlane != null && !selectedPlane.isLocked()) {
             selectedPlane.setTargetHeading(heading);

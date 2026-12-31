@@ -25,6 +25,9 @@ public class RadarPanel extends JPanel {
 
         Timer timer = new Timer(TICK_MS, _ -> {
             gameEngine.update(TICK_MS / 1000.0);
+            sidePanel.showLandingProblem(gameEngine.getLandingProblem());
+
+            // kep frissitese
             repaint();
         });
         timer.start();
