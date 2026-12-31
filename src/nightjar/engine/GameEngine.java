@@ -1,6 +1,7 @@
 package nightjar.engine;
 
 import nightjar.model.Plane;
+import nightjar.model.Runway;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,9 +9,11 @@ import java.util.List;
 public class GameEngine {
     private final List<Plane> planes;
     private Plane selectedPlane;
+    private final Runway runway;
 
     public GameEngine() {
         planes = new ArrayList<>();
+        runway = new Runway(0, 0, 6, 70);
 
         planes.add(new Plane("WZZ412", -20, 10, 90, 3000, 250));
         planes.add(new Plane("ROT318", 15, 25, 200, 2000, 250));
@@ -30,6 +33,10 @@ public class GameEngine {
             selectedPlane.setTargetSpeed(speed);
             selectedPlane.startCooldown();
         }
+    }
+
+    public Runway getRunway() {
+        return runway;
     }
 
     public List<Plane> getPlanes() {

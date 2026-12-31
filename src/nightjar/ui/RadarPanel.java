@@ -2,6 +2,7 @@ package nightjar.ui;
 
 import nightjar.engine.GameEngine;
 import nightjar.model.Plane;
+import nightjar.model.Runway;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,7 +23,7 @@ public class RadarPanel extends JPanel {
 
         setBackground(Color.DARK_GRAY);
 
-        Timer timer = new Timer(TICK_MS, e -> {
+        Timer timer = new Timer(TICK_MS, _ -> {
             gameEngine.update(TICK_MS / 1000.0);
             repaint();
         });
@@ -89,11 +90,28 @@ public class RadarPanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        drawRunway(g);
         drawHeadingLine(g);
 
         for (Plane plane : gameEngine.getPlanes()) {
             drawPlane(g, plane);
         }
+    }
+
+    private void drawRunway(Graphics g) {
+        Runway runway = gameEngine.getRunway();
+        int westX = toScreenX(runway.getWestX());
+        int westY = toScreenY(runway.getWestY());
+        int eastX = toScreenX(runway.getEastX());
+        int eastY = toScreenY(runway.getEastY());
+
+        Graphics2D g2 = (Graphics2D) g.create();
+        g2.setColor(Color.LIGHT_GRAY);
+        g2.setStroke(new BasicStroke(6));
+        g2.drawLine(westX, westY, eastX, eastY);
+        g2.drawString("07", westX - 24, westY + 5);
+        g2.drawString("25", eastX + 10, eastY + 5);
+        g2.dispose();
     }
 
     private void drawHeadingLine(Graphics g) {
